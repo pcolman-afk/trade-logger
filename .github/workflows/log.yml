@@ -1,0 +1,21 @@
+name: MouTrades alert logger
+on:
+  schedule:
+    - cron: '*/10 13-21 * * 1-5'
+  workflow_dispatch:
+concurrency:
+  group: moutrades-logger
+  cancel-in-progress: false
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund
+      - run: node log-bot.js
+        env:
+          BOT_FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
