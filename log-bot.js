@@ -19,7 +19,7 @@ async function count(base) { try { const r = await fetch(base + 'api/bars?mode=l
   if (process.env.BOT_LWC) await ctx.route('**/lightweight-charts*', r => r.fulfill({ path: process.env.BOT_LWC, contentType: 'application/javascript' }));   // test only
   const pg = await ctx.newPage();
   const errs = []; pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
-  await pg.goto(URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await pg.goto(URL + '?bot=1', { waitUntil: 'domcontentloaded', timeout: 60000 });
   await pg.waitForSelector('#tabs', { state: 'visible', timeout: 30000 });
   await pg.click('#tabs >> text=Day Ideas', { timeout: 15000 });
   await pg.waitForTimeout(STAY_MS);
